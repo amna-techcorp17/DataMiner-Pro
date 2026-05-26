@@ -13,11 +13,6 @@
   <img src="https://img.shields.io/badge/Openpyxl-0F9D58?style=for-the-badge"/>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/github/stars/your-username/dataminer-pro?style=social"/>
-  <img src="https://img.shields.io/github/forks/your-username/dataminer-pro?style=social"/>
-  <img src="https://img.shields.io/github/license/your-username/dataminer-pro"/>
-</p>
 
 ### 🚀 Modern AI-Style Analytics & Scraping Dashboard
 
@@ -70,20 +65,6 @@
 
 ---
 
-# 🖼️ Dashboard Preview
-
-## 🏠 Main Dashboard
-<img width="100%" alt="dashboard-preview" src="screenshots/dashboard.png">
-
----
-
-## 📋 Data Preview
-<img width="100%" alt="table-preview" src="screenshots/table.png">
-
----
-
-## 📈 Analytics Section
-<img width="100%" alt="analytics-preview" src="screenshots/analytics.png">
 
 ---
 
