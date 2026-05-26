@@ -1,0 +1,11 @@
+beautifulsoup4
+requests
+selenium
+pandas
+openpyxl
+streamlit
+lxml
+webdriver-manager
+apscheduler
+plotly
+python-dotenv

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env.local
+logs/*.log
+output/csv/*.csv
+output/reports/*.xlsx
+screenshots/*
+!.gitkeep
