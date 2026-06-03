@@ -1,10 +1,54 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.python-version
+
+# Virtual environments
 .venv/
 venv/
-.env.local
-logs/*.log
-output/csv/*.csv
-output/reports/*.xlsx
+env/
+ENV/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Generated reports
+output/csv/*
+output/reports/*
+!output/csv/.gitkeep
+!output/reports/.gitkeep
+
+# Screenshots and captured browser artifacts
 screenshots/*
-!.gitkeep
+!screenshots/.gitkeep
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Selenium / webdriver cache
+.wdm/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+~$*.xlsx
