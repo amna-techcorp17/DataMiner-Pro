@@ -1,18 +1,90 @@
-# DataMiner Pro
+<div align="center">
 
-DataMiner Pro is a portfolio-ready Python web scraping and report generation system. It collects product or listing data from static and dynamic websites, cleans messy rows with Pandas, removes duplicates, and exports professional CSV and styled Excel reports.
+# 📊 DataMiner Pro
 
-## Features
+### AI-Powered Web Scraping, Data Cleaning & Excel Report Generation Platform
 
-- Static scraping with `requests` and `BeautifulSoup`
-- Dynamic scraping with `Selenium` and `webdriver-manager`
-- Multi-page scraping with smart page URL generation
-- Product/listing parsing for titles, prices, ratings, URLs, images, availability, brand, and category
-- Data cleaning with duplicate removal, price normalization, rating normalization, and category inference
-- CSV export and styled Excel reports with summary and charts sheets
-- Streamlit analytics dashboard with progress tracking, data preview, charts, and download buttons
-- APScheduler hooks for hourly, daily, or weekly scraping jobs
-- Rotating file logs in `logs/dataminer.log`
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white"/>
+  <img src="https://img.shields.io/badge/BeautifulSoup-121212?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Openpyxl-0F9D58?style=for-the-badge"/>
+</p>
+
+
+### 🚀 Modern AI-Style Analytics & Scraping Dashboard
+
+</div>
+
+---
+
+# ✨ Features
+
+## 🔍 Smart Web Scraping
+- Extract product/listing data from websites
+- Supports static and dynamic pages
+- Multi-page scraping support
+- Auto scraping mode detection
+
+---
+
+## 🧹 Intelligent Data Cleaning
+- Remove duplicates
+- Handle missing values
+- Normalize prices and ratings
+- Clean inconsistent formatting
+
+---
+
+## 📊 Analytics Dashboard
+- Product statistics
+- Average pricing insights
+- Rating analysis
+- Category breakdown
+- Duplicate tracking
+
+---
+
+## 📁 Export System
+- Export CSV reports
+- Export professional Excel reports
+- Styled spreadsheets
+- Auto formatted columns
+
+---
+
+## ⚡ Advanced Features
+- Selenium support for JavaScript websites
+- Scheduled scraping support
+- Progress tracking
+- Live scraping logs
+- AI-style insights
+- Responsive dashboard UI
+
+---
+
+
+---
+
+# 🧠 Workflow
+
+```plaintext
+Input Website URL
+        ↓
+Fetch HTML Content
+        ↓
+Parse Product Cards
+        ↓
+Extract Data
+        ↓
+Clean & Normalize
+        ↓
+Generate Analytics
+        ↓
+Export Excel/CSV Reports
+```
 
 ## Architecture
 
@@ -26,7 +98,9 @@ flowchart TD
     G["Scheduler"] --> B
 ```
 
-## Project Structure
+---
+
+# 🏗️ Project Structure
 
 ```text
 dataminer-pro/
@@ -52,76 +126,209 @@ dataminer-pro/
     └── styles.css
 ```
 
-## Setup
+
+---
+
+# 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core Backend |
+| BeautifulSoup | HTML Parsing |
+| Selenium | Dynamic Scraping |
+| Pandas | Data Cleaning |
+| Openpyxl | Excel Reports |
+| Streamlit | Dashboard UI |
+| APScheduler | Automation |
+
+---
+
+# 🚀 Installation
+
+## 1️⃣ Clone Repository
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+git clone https://github.com/your-username/dataminer-pro.git
+cd dataminer-pro
+```
+
+---
+
+## 2️⃣ Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Windows
+```bash
+venv\Scripts\activate
+```
+
+### Mac/Linux
+```bash
+source venv/bin/activate
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-## Run the Dashboard
+---
+
+# ▶️ Run Application
 
 ```bash
 streamlit run main.py
 ```
 
-Open the local Streamlit URL, enter a website URL, choose page count and scraping mode, then click **Start Scraping**.
+---
 
-## Run from CLI
+# 🌐 Example Websites
 
-```bash
-python main.py https://books.toscrape.com/ --pages 1 --mode static
-```
-
-Generated files are saved to:
-
-- `output/csv/`
-- `output/reports/`
-
-## Recommended Test
-
-Use the public demo store:
-
-```text
+## Static Website
+```plaintext
 https://books.toscrape.com/
 ```
 
-Expected result: book titles, prices, ratings, product links, CSV export, and a styled Excel workbook.
+---
 
-## Dynamic Websites
+## Dynamic Website
+Use Selenium mode for:
+- Infinite scroll
+- JavaScript-rendered pages
+- Dynamic product loading
 
-For JavaScript-heavy websites, choose `dynamic` mode in the dashboard or CLI. DataMiner Pro will open a headless Chrome session with Selenium, scroll the page, then parse the rendered HTML.
+---
 
-## Scheduling
+# 📊 Dashboard Features
 
-`src/scheduler.py` provides a reusable `ScrapeScheduler` class:
+## Analytics Cards
+- Total Products
+- Average Price
+- Top Category
+- Duplicate Count
+- Average Rating
 
-```python
-from src.scheduler import ScrapeScheduler, ScheduledScrape
+---
 
-scheduler = ScrapeScheduler()
-scheduler.add_job(ScheduledScrape(url="https://books.toscrape.com/", pages=1, frequency="daily"))
-scheduler.start()
+## Interactive Table
+- Product preview
+- Filtering
+- Sorting
+- Pagination
+
+---
+
+## Export Options
+- CSV Export
+- Excel Export
+- Styled Reports
+
+---
+
+# ⚙️ Scraping Modes
+
+| Mode | Description |
+|---|---|
+| Auto | Detect scraping strategy automatically |
+| BeautifulSoup | Fast static scraping |
+| Selenium | Dynamic JavaScript scraping |
+
+---
+
+# 📈 Planned Improvements
+
+- 🤖 AI-generated data insights
+- 📧 Automated email reports
+- 🕒 Scheduled scraping jobs
+- 🌍 Proxy rotation
+- 🔒 CAPTCHA handling
+- 📊 Interactive visual analytics
+- ☁️ Cloud deployment support
+
+---
+
+# 📸 Highlights
+
+This project demonstrates:
+
+✅ Web Scraping  
+✅ Automation Engineering  
+✅ Data Cleaning Pipelines  
+✅ Analytics Dashboard Design  
+✅ Excel Report Generation  
+✅ Selenium Automation  
+✅ BeautifulSoup Parsing  
+✅ SaaS-style UI Development  
+
+---
+
+# 🧪 Test Dataset
+
+Recommended demo site:
+
+```plaintext
+https://books.toscrape.com/
 ```
 
-For deployment, run scheduled jobs in a long-running worker process or use platform cron jobs.
+---
 
-## Deployment
 
-Good deployment targets:
+---
 
-- Streamlit Cloud
-- Render
-- Railway
-- A VPS with cron or APScheduler
+# 📦 Requirements
 
-For Selenium deployments, make sure Chrome or Chromium is available in the runtime image.
+```txt
+beautifulsoup4
+requests
+selenium
+pandas
+openpyxl
+streamlit
+lxml
+webdriver-manager
+apscheduler
+```
 
-## Future Improvements
+---
 
-- Proxy rotation and anti-bot configuration
-- Email delivery for generated Excel reports
-- Competitor price tracking history
-- AI-generated insights and anomaly detection
-- Authentication-aware scraping workflows
+# 👩‍💻 Author
+
+### Amna Chaudhary
+AI & Automation Developer
+
+- Generative AI
+- Agentic AI Systems
+- Automation Workflows
+- AI SaaS Applications
+
+---
+
+# ⭐ Support
+
+If you found this project useful:
+
+⭐ Star the repository  
+🍴 Fork the project  
+📢 Share with others  
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+<div align="center">
+
+# 🔥 DataMiner Pro
+
+### Turning raw web data into actionable insights.
+
+</div>
