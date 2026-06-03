@@ -141,6 +141,7 @@
 
 .detect-card,
 .success-panel,
+.no-data-panel,
 .insight-card,
 .categorization-panel,
 .empty-state {
@@ -178,6 +179,77 @@
 
 .success-panel span {
   color: var(--dm-muted);
+}
+
+.no-data-panel {
+  border-color: rgba(245, 158, 11, 0.3);
+  margin: 1rem 0;
+  padding: 1.2rem;
+}
+
+.no-data-panel strong {
+  color: #FCD34D;
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.no-data-panel p {
+  color: #CBD5E1;
+  margin: 0 0 1rem;
+}
+
+.diagnostic-eyebrow {
+  color: #FDBA74;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.try-box,
+.stop-box {
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #CBD5E1;
+  padding: 0.95rem;
+}
+
+.try-box {
+  margin-bottom: 0.8rem;
+}
+
+.try-box b {
+  color: #F8FAFC;
+}
+
+.try-box ol {
+  margin: 0.65rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.try-box li {
+  margin-bottom: 0.42rem;
+}
+
+.stop-box {
+  border-color: rgba(245, 158, 11, 0.24);
+}
+
+.guidance-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.guidance-grid div {
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #CBD5E1;
+  padding: 0.8rem;
 }
 
 .insight-grid {

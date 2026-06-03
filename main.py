@@ -61,6 +61,7 @@ def run_pipeline(
         "stats": build_statistics(clean_result.dataframe, clean_result.duplicates_removed),
         "exports": exports,
         "failed_urls": scrape_result.failed_urls,
+        "diagnostics": scrape_result.diagnostics,
         "pages_scraped": scrape_result.pages_scraped,
         "requested_pages": pages,
         "duration": duration,
@@ -101,11 +102,16 @@ def render_dashboard() -> None:
         export_excel_file = st.checkbox("Export Excel", value=True)
 
         with st.expander("Custom Selectors"):
-            card_selector = st.text_input("Card selector", placeholder="article.product_pod")
-            title_selector = st.text_input("Title selector", placeholder="h3 a")
-            price_selector = st.text_input("Price selector", placeholder=".price_color")
-            rating_selector = st.text_input("Rating selector", placeholder=".star-rating")
-            link_selector = st.text_input("Link selector", placeholder="h3 a")
+            preset = st.selectbox(
+                "Selector preset",
+                ["Auto detect", "Amazon-style listing", "Books to Scrape", "Generic product cards"],
+            )
+            preset_values = selector_preset_values(preset)
+            card_selector = st.text_input("Card selector", value=preset_values["card"], placeholder="article.product_pod")
+            title_selector = st.text_input("Title selector", value=preset_values["title"], placeholder="h3 a")
+            price_selector = st.text_input("Price selector", value=preset_values["price"], placeholder=".price_color")
+            rating_selector = st.text_input("Rating selector", value=preset_values["rating"], placeholder=".star-rating")
+            link_selector = st.text_input("Link selector", value=preset_values["link"], placeholder="h3 a")
 
         start = st.button("Start Scraping", type="primary", use_container_width=True)
 
@@ -167,14 +173,18 @@ def render_dashboard() -> None:
         with result_placeholder:
             if result["failed_urls"]:
                 st.warning(f"Failed URLs: {', '.join(result['failed_urls'])}")
-            render_success_panel(result)
-            render_insights(summary, insights)
-            render_categorization_panel(df)
-            st.subheader("Data Preview")
-            filtered_df = render_data_explorer(df)
-            render_charts(filtered_df, px)
-            render_downloads(result["exports"], summary)
-            render_history()
+            if df.empty:
+                render_no_data_guidance(result)
+                render_history()
+            else:
+                render_success_panel(result)
+                render_insights(summary, insights)
+                render_categorization_panel(df)
+                st.subheader("Data Preview")
+                filtered_df = render_data_explorer(df)
+                render_charts(filtered_df, px)
+                render_downloads(result["exports"], summary)
+                render_history()
     else:
         with stats_placeholder:
             render_metrics(
@@ -246,6 +256,37 @@ def render_empty_state() -> None:
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_no_data_guidance(result: dict) -> None:
+    import streamlit as st
+
+    url = result.get("url", "")
+    host = urlparse(url).netloc or "this website"
+    diagnostics = result.get("diagnostics", [])
+    primary = diagnostics[-1] if diagnostics else {}
+    status = primary.get("status", "no_products_detected")
+    message = primary.get("message", "No product records were detected.")
+    advice = diagnostic_advice(status, result.get("mode", "auto"), host)
+    steps = "".join(f"<li>{step}</li>" for step in advice["steps"])
+    st.markdown(
+        f"""
+        <div class='no-data-panel'>
+          <div class='diagnostic-eyebrow'>{advice["label"]}</div>
+          <strong>No products were extracted from {host}</strong>
+          <p>{message}</p>
+          <div class='try-box'>
+            <b>Try these sidebar settings</b>
+            <ol>{steps}</ol>
+          </div>
+          <div class='stop-box'>{advice["final_note"]}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if diagnostics:
+        with st.expander("Technical diagnostic details"):
+            st.dataframe(pd.DataFrame(diagnostics), use_container_width=True, hide_index=True)
 
 
 def render_success_panel(result: dict) -> None:
@@ -452,6 +493,76 @@ def detect_site_type(url: str) -> str:
     if any(word in text for word in lead_words):
         return "Lead Directory"
     return "Product or Listing Page"
+
+
+def selector_preset_values(preset: str) -> dict[str, str]:
+    presets = {
+        "Amazon-style listing": {
+            "card": "[data-component-type='s-search-result']",
+            "title": "h2 a span",
+            "price": ".a-price .a-offscreen",
+            "rating": ".a-icon-alt",
+            "link": "h2 a",
+        },
+        "Books to Scrape": {
+            "card": "article.product_pod",
+            "title": "h3 a",
+            "price": ".price_color",
+            "rating": ".star-rating",
+            "link": "h3 a",
+        },
+        "Generic product cards": {
+            "card": "[class*='product'], [class*='card'], [data-testid*='product']",
+            "title": "h1, h2, h3, [class*='title'], [class*='name']",
+            "price": "[class*='price'], [data-testid*='price']",
+            "rating": "[class*='rating'], [aria-label*='rating' i]",
+            "link": "a[href]",
+        },
+    }
+    return presets.get(preset, {"card": "", "title": "", "price": "", "rating": "", "link": ""})
+
+
+def diagnostic_advice(status: str, mode: str, host: str) -> dict:
+    if status == "blocked_or_captcha":
+        return {
+            "label": "Website protection detected",
+            "steps": [
+                "Try Scraping Mode: dynamic once, because some pages need JavaScript rendering.",
+                "If the same warning appears, the website is likely blocking automated public scraping.",
+                "Use a different public listing page, official API, exported feed, or ask the site owner/client for allowed data access.",
+            ],
+            "final_note": f"If {host} keeps showing CAPTCHA or bot checks, DataMiner Pro will clearly stop here instead of pretending data exists.",
+        }
+    if status == "thin_html":
+        return {
+            "label": "Page did not return enough HTML",
+            "steps": [
+                "Switch Scraping Mode to dynamic and run again.",
+                "Use a category/search/listing URL instead of a single product page.",
+                "If dynamic mode also returns no data, this site may require login, cookies, or may block scraping.",
+            ],
+            "final_note": "Thin HTML usually means the browser must render the page first, or the server did not allow the scraper to see the real page.",
+        }
+    if status == "request_failed":
+        return {
+            "label": "Request failed",
+            "steps": [
+                "Check that the URL opens normally in your browser.",
+                "Try Scraping Mode: dynamic.",
+                "Reduce pages to 1 and test again.",
+            ],
+            "final_note": "If the website blocks requests from automated tools, use an approved API/feed or custom client-side access.",
+        }
+    return {
+        "label": "Selectors may need adjustment",
+        "steps": [
+            "Keep Scraping Mode on auto first, then try dynamic.",
+            "Open Custom Selectors and choose a preset such as Amazon-style listing or Generic product cards.",
+            "Make sure the URL is a listing/category/search page with multiple visible items.",
+            "If no preset works, inspect the website HTML and enter card, title, price, rating, and link selectors manually.",
+        ],
+        "final_note": "If selectors are correct but the page still returns no rows, the site may not publicly allow scraping.",
+    }
 
 
 def generate_insights(df: pd.DataFrame, stats: dict, result: dict) -> list[str]:

@@ -84,6 +84,9 @@ def _find_cards(soup: BeautifulSoup, selector: str = "") -> list[Tag]:
         return [tag for tag in soup.select(selector) if isinstance(tag, Tag)]
 
     selectors = [
+        "[data-component-type='s-search-result']",
+        "[data-asin][data-index]",
+        ".s-result-item",
         "article.product_pod",
         "[itemtype*='Product']",
         "[data-testid*='product']",
@@ -111,8 +114,28 @@ def _find_cards(soup: BeautifulSoup, selector: str = "") -> list[Tag]:
 
 def _parse_card(card: Tag, base_url: str, options: ParserOptions) -> dict:
     title = _extract_title(card, options.title_selector)
-    price_text = _extract_text(card, options.price_selector, [".price_color", "[class*='price']", "[data-testid*='price']"])
-    rating_text = _extract_text(card, options.rating_selector, [".star-rating", "[class*='rating']", "[aria-label*='rating' i]"])
+    price_text = _extract_text(
+        card,
+        options.price_selector,
+        [
+            ".a-price .a-offscreen",
+            ".a-price-whole",
+            ".price_color",
+            "[class*='price']",
+            "[data-testid*='price']",
+        ],
+    )
+    rating_text = _extract_text(
+        card,
+        options.rating_selector,
+        [
+            ".a-icon-alt",
+            "span[aria-label*='stars' i]",
+            ".star-rating",
+            "[class*='rating']",
+            "[aria-label*='rating' i]",
+        ],
+    )
     link = _extract_link(card, base_url, options.link_selector)
     image = _extract_image(card, base_url)
     text = clean_text(card.get_text(" ", strip=True))
@@ -147,6 +170,11 @@ def _extract_title(card: Tag, selector: str = "") -> str:
             return clean_text(selected.get("title") or selected.get_text(" ", strip=True))
 
     title_sources = [
+        lambda: card.select_one("h2 a span"),
+        lambda: card.select_one("h2 span"),
+        lambda: card.select_one(".a-size-medium.a-color-base.a-text-normal"),
+        lambda: card.select_one(".a-size-base-plus.a-color-base.a-text-normal"),
+        lambda: card.select_one("[data-cy='title-recipe'] span"),
         lambda: card.select_one("h1"),
         lambda: card.select_one("h2"),
         lambda: card.select_one("h3"),
@@ -177,6 +205,8 @@ def _extract_text(card: Tag, selector: str, fallback_selectors: Iterable[str]) -
 
 def _extract_link(card: Tag, base_url: str, selector: str = "") -> str:
     link_tag = card.select_one(selector) if selector else None
+    if not link_tag:
+        link_tag = card.select_one("h2 a[href], a.a-link-normal.s-no-outline[href], a[href*='/dp/']")
     if not link_tag:
         link_tag = card.select_one("a[href]")
     if not link_tag:
